@@ -99,13 +99,13 @@ describe('#104 production policy', () => {
 
   it('pins the latest Node 24 LTS runtime contract', () => {
     const manifest = JSON.parse(readFileSync(path.resolve('package.json'), 'utf8')) as { engines?: { node?: string } };
-    assert.equal(PRODUCTION_NODE_MIN_VERSION, '24.21.0');
-    assert.equal(PRODUCTION_NODE_ENGINE_RANGE, '>=24.21.0 <25');
+    assert.equal(PRODUCTION_NODE_MIN_VERSION, '24.24.0');
+    assert.equal(PRODUCTION_NODE_ENGINE_RANGE, '>=24.24.0 <25');
     assert.equal(manifest.engines?.node, PRODUCTION_NODE_ENGINE_RANGE);
     assert.equal(readFileSync(path.resolve('.node-version'), 'utf8').trim(), PRODUCTION_NODE_MIN_VERSION);
-    assert.equal(isSupportedProductionNodeVersion('v24.21.0'), true);
-    assert.equal(isSupportedProductionNodeVersion('24.22.3'), true);
-    assert.equal(isSupportedProductionNodeVersion('v24.20.9'), false);
+    assert.equal(isSupportedProductionNodeVersion('v24.24.0'), true);
+    assert.equal(isSupportedProductionNodeVersion('24.25.3'), true);
+    assert.equal(isSupportedProductionNodeVersion('v24.23.9'), false);
     assert.equal(isSupportedProductionNodeVersion('v23.99.0'), false);
     assert.equal(isSupportedProductionNodeVersion('v25.0.0'), false);
   });
@@ -119,7 +119,7 @@ describe('#104 production policy', () => {
       const env = environment(home);
       assert.throws(
         () => preflightProductionPolicy(env, supportedGitRuntime, () => false),
-        /Node\.js 24\.21\.0 LTS or newer 24\.x runtime/,
+        /Node\.js 24\.24\.0 LTS or newer 24\.x runtime/,
       );
       assert.equal(preflightProductionPolicy(env, supportedGitRuntime, supportedNodeRuntime).revision, PRODUCTION_POLICY_REVISION);
     } finally { rmSync(root, { recursive: true, force: true }); }

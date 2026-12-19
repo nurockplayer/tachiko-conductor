@@ -16,8 +16,8 @@ import { hasSupportedProductionGitRuntime } from './validation/local-command.js'
  * nonsecret values in their immutable record, independently of interactive exports.
  */
 export const PRODUCTION_POLICY_REVISION = 'issue-104-production-v7';
-export const PRODUCTION_NODE_MIN_VERSION = '24.21.0';
-export const PRODUCTION_NODE_ENGINE_RANGE = '>=24.21.0 <25';
+export const PRODUCTION_NODE_MIN_VERSION = '24.24.0';
+export const PRODUCTION_NODE_ENGINE_RANGE = '>=24.24.0 <25';
 
 export function isSupportedProductionNodeVersion(version: string): boolean {
   const match = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(version.trim());
@@ -25,7 +25,7 @@ export function isSupportedProductionNodeVersion(version: string): boolean {
   const major = Number(match[1]);
   const minor = Number(match[2]);
   const patch = Number(match[3]);
-  return major === 24 && minor >= 21 && Number.isSafeInteger(patch) && patch >= 0;
+  return major === 24 && minor >= 24 && Number.isSafeInteger(patch) && patch >= 0;
 }
 
 export function hasSupportedProductionNodeRuntime(program: string): boolean {

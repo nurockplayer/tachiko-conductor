@@ -509,7 +509,7 @@ exact candidate, and the hosted-check policy. Luna rejects `standard`,
 `complex`, and `critical` before provider construction; they are not quiet
 fallback routes.
 
-The repository pins Node.js **24.21.0 LTS (Krypton)** in `.node-version` and supports the current Node 24 LTS line from 24.21.0 onward. Production preflight rejects older Node releases and non-24 majors.
+The repository pins Node.js **24.24.0 LTS (Krypton)** in `.node-version` and supports the current Node 24 LTS line from 24.24.0 onward. Production preflight rejects older Node releases and non-24 majors.
 
 For held verification, first select a separately provisioned accepted physical
 release with matching protected records, immutable runtime/dependency identities,
